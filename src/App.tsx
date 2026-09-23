@@ -532,6 +532,15 @@ export default function App() {
               updated = true;
             }
           }
+          if (current.id === 'p_alcorcon_gonzalo_melero' || (current.nombre.toLowerCase().includes('melero') && (current.equipo?.toLowerCase().includes('alcorcón') || current.equipo?.toLowerCase().includes('alcorcon')))) {
+            const freshMelero = INITIAL_PLAYERS.find(pl => pl.id === 'p_alcorcon_gonzalo_melero');
+            if (freshMelero) {
+              if (current.dorsal !== 18 || current.posicion !== 'Mediocentro' || current.altura !== '1.83 m' || current.lateralidad !== 'Diestro') {
+                current = { ...current, ...freshMelero };
+                updated = true;
+              }
+            }
+          }
           if (updated) {
             migratedAny = true;
             dbSavePlayer(current).catch(err => {
@@ -981,6 +990,15 @@ export default function App() {
             if (current.escudoUrl !== targetEscudo) {
               current.escudoUrl = targetEscudo;
               updated = true;
+            }
+          }
+          if (current.id === 'p_alcorcon_gonzalo_melero' || (current.nombre.toLowerCase().includes('melero') && (current.equipo?.toLowerCase().includes('alcorcón') || current.equipo?.toLowerCase().includes('alcorcon')))) {
+            const freshMelero = INITIAL_PLAYERS.find(pl => pl.id === 'p_alcorcon_gonzalo_melero');
+            if (freshMelero) {
+              if (current.dorsal !== 18 || current.posicion !== 'Mediocentro' || current.altura !== '1.83 m' || current.lateralidad !== 'Diestro') {
+                current = { ...current, ...freshMelero };
+                updated = true;
+              }
             }
           }
           if (updated) {
