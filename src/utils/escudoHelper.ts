@@ -8,7 +8,7 @@ export const DEFAULT_TEAM_ESCUDOS: Record<string, string> = {
   'Athletic Club': '/escudos/athletic-club.svg',
   'Bilbao Athletic': 'https://cdn.resfu.com/img_data/equipos/348.png?size=120x&lossy=1',
   'Bilbao Ath.': 'https://cdn.resfu.com/img_data/equipos/348.png?size=120x&lossy=1',
-  'FC Cartagena': '/escudos/cartagena.svg',
+  'FC Cartagena': 'https://cdn.resfu.com/img_data/equipos/643.png?size=120x&lossy=1',
   'Real Avilés': 'https://cdn.resfu.com/img_data/equipos/2096.png?size=120x&lossy=1',
   'Real Avilés Industrial': 'https://cdn.resfu.com/img_data/equipos/2096.png?size=120x&lossy=1',
   'Bayern de Múnich': '/escudos/bayern.svg',
@@ -94,6 +94,11 @@ export const ESCUDO_FALLBACK = '/escudos/default.svg'; // a blurred sports turf 
 
 export function getPlayerEscudoUrl(player: ScoutedPlayer): string {
   const teamNormal = player.equipo?.trim();
+
+  // If team is FC Cartagena, override logo
+  if (teamNormal && (teamNormal.toLowerCase().includes('cartagena') || teamNormal === 'FC Cartagena')) {
+    return 'https://cdn.resfu.com/img_data/equipos/643.png?size=120x&lossy=1';
+  }
 
   // If team is AD Alcorcón, override logo
   if (teamNormal && (teamNormal.toLowerCase().includes('alcorcón') || teamNormal.toLowerCase().includes('alcorcon'))) {

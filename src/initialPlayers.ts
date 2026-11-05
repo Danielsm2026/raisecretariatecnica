@@ -16,6 +16,7 @@ import { EIBAR_B_PLAYERS, EIBAR_B_ESCUDO } from './data/eibarBPlayers';
 import { REAL_MURCIA_PLAYERS, REAL_MURCIA_ESCUDO } from './data/realMurciaPlayers';
 import { CD_TERUEL_PLAYERS, CD_TERUEL_ESCUDO } from './data/cdTeruelPlayers';
 import { GIMNASTIC_TARRAGONA_PLAYERS, GIMNASTIC_TARRAGONA_ESCUDO } from './data/gimnasticTarragonaPlayers';
+import { CARTAGENA_PLAYERS, CARTAGENA_ESCUDO } from './data/cartagenaPlayers';
 
 const RAW_PLAYERS: ScoutedPlayer[] = [
   {
@@ -4146,6 +4147,7 @@ export const INITIAL_PLAYERS: ScoutedPlayer[] = [
   ...REAL_MURCIA_PLAYERS,
   ...CD_TERUEL_PLAYERS,
   ...GIMNASTIC_TARRAGONA_PLAYERS,
+  ...CARTAGENA_PLAYERS,
   ...INITIAL_FICHAJES
 ].map(player => {
   if (player.equipo === 'Real Avilés' || player.equipo === 'Real Avilés Industrial') {
@@ -4294,6 +4296,14 @@ export const INITIAL_PLAYERS: ScoutedPlayer[] = [
       equipo: 'Gimnàstic Tarragona',
       categoria: 'Primera RFEF',
       escudoUrl: GIMNASTIC_TARRAGONA_ESCUDO
+    };
+  }
+  if (player.equipo && (player.equipo.toLowerCase().includes('cartagena') || player.equipo === 'FC Cartagena')) {
+    return {
+      ...player,
+      equipo: 'FC Cartagena',
+      categoria: 'Primera RFEF',
+      escudoUrl: CARTAGENA_ESCUDO
     };
   }
   return player;
