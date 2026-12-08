@@ -87,6 +87,9 @@ export const DEFAULT_TEAM_ESCUDOS: Record<string, string> = {
   'Nàstic de Tarragona': 'https://cdn.resfu.com/img_data/equipos/1228.png?size=120x&lossy=1',
   'Nàstic': 'https://cdn.resfu.com/img_data/equipos/1228.png?size=120x&lossy=1',
   'Nastic': 'https://cdn.resfu.com/img_data/equipos/1228.png?size=120x&lossy=1',
+  'SD Huesca': 'https://cdn.resfu.com/img_data/equipos/1339.png?size=120x&lossy=1',
+  'S.D. Huesca': 'https://cdn.resfu.com/img_data/equipos/1339.png?size=120x&lossy=1',
+  'Huesca': 'https://cdn.resfu.com/img_data/equipos/1339.png?size=120x&lossy=1',
 };
 
 // High-quality generic sports shield placeholder
@@ -98,6 +101,11 @@ export function getPlayerEscudoUrl(player: ScoutedPlayer): string {
   // If team is FC Cartagena, override logo
   if (teamNormal && (teamNormal.toLowerCase().includes('cartagena') || teamNormal === 'FC Cartagena')) {
     return 'https://cdn.resfu.com/img_data/equipos/643.png?size=120x&lossy=1';
+  }
+
+  // If team is SD Huesca, override logo explicitly with 1339.png
+  if (teamNormal && (teamNormal.toLowerCase().includes('huesca') || teamNormal === 'SD Huesca' || teamNormal === 'S.D. Huesca')) {
+    return 'https://cdn.resfu.com/img_data/equipos/1339.png?size=120x&lossy=1';
   }
 
   // If team is AD Alcorcón, override logo

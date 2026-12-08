@@ -541,6 +541,24 @@ export default function App() {
               }
             }
           }
+          if (current.id.startsWith('p_huesca_') || (current.equipo && current.equipo.toLowerCase().includes('huesca'))) {
+            const freshHuesca = INITIAL_PLAYERS.find(pl => pl.id === current.id || (pl.equipo === 'SD Huesca' && pl.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === current.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+            if (freshHuesca) {
+              if (current.dorsal !== freshHuesca.dorsal || current.escudoUrl !== freshHuesca.escudoUrl || current.altura !== freshHuesca.altura || current.lateralidad !== freshHuesca.lateralidad || current.posicion !== freshHuesca.posicion || current.categoria !== freshHuesca.categoria || current.equipo !== freshHuesca.equipo) {
+                current = { ...current, ...freshHuesca };
+                updated = true;
+              }
+            }
+          }
+          if (teamName.toLowerCase().includes('huesca') || teamName === 'SD Huesca' || teamName === 'S.D. Huesca') {
+            if (current.categoria !== 'Primera RFEF') { current.categoria = 'Primera RFEF'; updated = true; }
+            if (current.equipo !== 'SD Huesca') { current.equipo = 'SD Huesca'; updated = true; }
+            const targetEscudo = 'https://cdn.resfu.com/img_data/equipos/1339.png?size=120x&lossy=1';
+            if (current.escudoUrl !== targetEscudo) {
+              current.escudoUrl = targetEscudo;
+              updated = true;
+            }
+          }
           if (updated) {
             migratedAny = true;
             dbSavePlayer(current).catch(err => {
@@ -999,6 +1017,24 @@ export default function App() {
                 current = { ...current, ...freshMelero };
                 updated = true;
               }
+            }
+          }
+          if (current.id.startsWith('p_huesca_') || (current.equipo && current.equipo.toLowerCase().includes('huesca'))) {
+            const freshHuesca = INITIAL_PLAYERS.find(pl => pl.id === current.id || (pl.equipo === 'SD Huesca' && pl.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === current.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+            if (freshHuesca) {
+              if (current.dorsal !== freshHuesca.dorsal || current.escudoUrl !== freshHuesca.escudoUrl || current.altura !== freshHuesca.altura || current.lateralidad !== freshHuesca.lateralidad || current.posicion !== freshHuesca.posicion || current.categoria !== freshHuesca.categoria || current.equipo !== freshHuesca.equipo) {
+                current = { ...current, ...freshHuesca };
+                updated = true;
+              }
+            }
+          }
+          if (teamName.toLowerCase().includes('huesca') || teamName === 'SD Huesca' || teamName === 'S.D. Huesca') {
+            if (current.categoria !== 'Primera RFEF') { current.categoria = 'Primera RFEF'; updated = true; }
+            if (current.equipo !== 'SD Huesca') { current.equipo = 'SD Huesca'; updated = true; }
+            const targetEscudo = 'https://cdn.resfu.com/img_data/equipos/1339.png?size=120x&lossy=1';
+            if (current.escudoUrl !== targetEscudo) {
+              current.escudoUrl = targetEscudo;
+              updated = true;
             }
           }
           if (updated) {
