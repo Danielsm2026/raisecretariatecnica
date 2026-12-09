@@ -2071,6 +2071,12 @@ export default function TacticalBoard({ players, showNotification, onUpdatePlaye
     if (cleanRec === 'INTERESANTE' || cleanRec === 'EVALUAR') {
       return { text: 'EVALUAR', bg: 'bg-amber-950/40 text-amber-400 border-amber-900/30' };
     }
+    if (cleanRec === 'POSIBLES SITUACIONES' || cleanRec === 'POSIBLES_SITUACIONES') {
+      return { text: 'POSIBLES SIT.', bg: 'bg-purple-950/40 text-purple-300 border-purple-900/30' };
+    }
+    if (cleanRec === 'CATEGORIA SUPERIOR' || cleanRec === 'CATEGORÍA SUPERIOR' || cleanRec === 'CATEGORIA_SUPERIOR') {
+      return { text: 'CAT. SUPERIOR', bg: 'bg-cyan-950/40 text-cyan-300 border-cyan-900/30' };
+    }
     return null;
   };
 
@@ -3527,6 +3533,7 @@ export default function TacticalBoard({ players, showNotification, onUpdatePlaye
                     <option value="SEGUIR">👀 SEGUIR</option>
                     <option value="INTERESANTE">💡 EVALUAR / INTERESANTE</option>
                     <option value="POSIBLES SITUACIONES">🔄 POSIBLES SITUACIONES</option>
+                    <option value="CATEGORIA SUPERIOR">⬆️ CATEGORÍA SUPERIOR</option>
                     <option value="DESCARTAR">❌ DESCARTAR</option>
                   </select>
                 </div>

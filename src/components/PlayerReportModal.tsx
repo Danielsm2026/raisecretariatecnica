@@ -347,6 +347,7 @@ export default function PlayerReportModal({
                       <option value="SEGUIR">★ SEGUIR</option>
                       <option value="INTERESANTE">★ INTERESANTE</option>
                       <option value="POSIBLES SITUACIONES">★ POSIBLES SITUACIONES</option>
+                      <option value="CATEGORIA SUPERIOR">★ CATEGORÍA SUPERIOR</option>
                       <option value="EVALUAR">★ EVALUAR</option>
                       <option value="DESCARTAR">★ DESCARTAR</option>
                     </select>
@@ -365,9 +366,10 @@ export default function PlayerReportModal({
                       (recomendacion === 'SEGUIR' || recomendacion === 'SEGUIMIENTO') ? 'text-blue-400' :
                       (recomendacion === 'EVALUAR' || recomendacion === 'INTERESANTE') ? 'text-amber-400' :
                       (recomendacion === 'POSIBLES SITUACIONES' || recomendacion === 'POSIBLES_SITUACIONES') ? 'text-purple-400' :
+                      (recomendacion === 'CATEGORIA SUPERIOR' || recomendacion === 'CATEGORÍA SUPERIOR' || recomendacion === 'CATEGORIA_SUPERIOR') ? 'text-cyan-400' :
                       (recomendacion === 'SIN VALORAR' || recomendacion === 'SIN_VALORAR') ? 'text-slate-400' : 'text-red-500'
                     }`}>
-                      ★ {recomendacion || 'SIN VALORAR'}
+                      ★ {recomendacion === 'CATEGORIA SUPERIOR' ? 'CATEGORÍA SUPERIOR' : (recomendacion || 'SIN VALORAR')}
                     </p>
                     <p className="text-[8px] font-sans text-slate-300 leading-tight mt-0.5 text-center truncate" title={recomendacionComentario}>
                       {recomendacionComentario || (
@@ -375,6 +377,8 @@ export default function PlayerReportModal({
                           ? 'Pendiente de evaluación por el departamento.'
                           : (recomendacion === 'POSIBLES SITUACIONES' || recomendacion === 'POSIBLES_SITUACIONES')
                           ? 'En consideración para posibles situaciones de mercado.'
+                          : (recomendacion === 'CATEGORIA SUPERIOR' || recomendacion === 'CATEGORÍA SUPERIOR' || recomendacion === 'CATEGORIA_SUPERIOR')
+                          ? 'Perfil con nivel o proyección para categoría superior.'
                           : 'Monitoreo de rendimiento constante.'
                       )}
                     </p>
