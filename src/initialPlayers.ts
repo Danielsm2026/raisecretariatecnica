@@ -18,6 +18,7 @@ import { CD_TERUEL_PLAYERS, CD_TERUEL_ESCUDO } from './data/cdTeruelPlayers';
 import { GIMNASTIC_TARRAGONA_PLAYERS, GIMNASTIC_TARRAGONA_ESCUDO } from './data/gimnasticTarragonaPlayers';
 import { CARTAGENA_PLAYERS, CARTAGENA_ESCUDO } from './data/cartagenaPlayers';
 import { SD_HUESCA_PLAYERS, SD_HUESCA_ESCUDO } from './data/sdHuescaPlayers';
+import { REAL_ZARAGOZA_PLAYERS, REAL_ZARAGOZA_ESCUDO } from './data/realZaragozaPlayers';
 
 const RAW_PLAYERS: ScoutedPlayer[] = [
   {
@@ -4150,6 +4151,7 @@ export const INITIAL_PLAYERS: ScoutedPlayer[] = [
   ...GIMNASTIC_TARRAGONA_PLAYERS,
   ...CARTAGENA_PLAYERS,
   ...SD_HUESCA_PLAYERS,
+  ...REAL_ZARAGOZA_PLAYERS,
   ...INITIAL_FICHAJES
 ].map(player => {
   if (player.equipo === 'Real Avilés' || player.equipo === 'Real Avilés Industrial') {
@@ -4314,6 +4316,14 @@ export const INITIAL_PLAYERS: ScoutedPlayer[] = [
       equipo: 'SD Huesca',
       categoria: 'Primera RFEF',
       escudoUrl: SD_HUESCA_ESCUDO
+    };
+  }
+  if (player.equipo && (player.equipo.toLowerCase().includes('zaragoza') || player.equipo === 'Real Zaragoza')) {
+    return {
+      ...player,
+      equipo: 'Real Zaragoza',
+      categoria: 'Primera RFEF',
+      escudoUrl: REAL_ZARAGOZA_ESCUDO
     };
   }
   return player;

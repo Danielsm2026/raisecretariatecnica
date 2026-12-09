@@ -559,6 +559,24 @@ export default function App() {
               updated = true;
             }
           }
+          if (current.id.startsWith('p_zaragoza_') || (current.equipo && current.equipo.toLowerCase().includes('zaragoza'))) {
+            const freshZaragoza = INITIAL_PLAYERS.find(pl => pl.id === current.id || (pl.equipo === 'Real Zaragoza' && pl.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === current.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+            if (freshZaragoza) {
+              if (current.dorsal !== freshZaragoza.dorsal || current.escudoUrl !== freshZaragoza.escudoUrl || current.altura !== freshZaragoza.altura || current.lateralidad !== freshZaragoza.lateralidad || current.posicion !== freshZaragoza.posicion || current.categoria !== freshZaragoza.categoria || current.equipo !== freshZaragoza.equipo) {
+                current = { ...current, ...freshZaragoza };
+                updated = true;
+              }
+            }
+          }
+          if (teamName.toLowerCase().includes('zaragoza') || teamName === 'Real Zaragoza') {
+            if (current.categoria !== 'Primera RFEF') { current.categoria = 'Primera RFEF'; updated = true; }
+            if (current.equipo !== 'Real Zaragoza') { current.equipo = 'Real Zaragoza'; updated = true; }
+            const targetEscudo = 'https://cdn.resfu.com/img_data/equipos/2136.png?size=120x&lossy=1';
+            if (current.escudoUrl !== targetEscudo) {
+              current.escudoUrl = targetEscudo;
+              updated = true;
+            }
+          }
           if (updated) {
             migratedAny = true;
             dbSavePlayer(current).catch(err => {
@@ -1032,6 +1050,24 @@ export default function App() {
             if (current.categoria !== 'Primera RFEF') { current.categoria = 'Primera RFEF'; updated = true; }
             if (current.equipo !== 'SD Huesca') { current.equipo = 'SD Huesca'; updated = true; }
             const targetEscudo = 'https://cdn.resfu.com/img_data/equipos/1339.png?size=120x&lossy=1';
+            if (current.escudoUrl !== targetEscudo) {
+              current.escudoUrl = targetEscudo;
+              updated = true;
+            }
+          }
+          if (current.id.startsWith('p_zaragoza_') || (current.equipo && current.equipo.toLowerCase().includes('zaragoza'))) {
+            const freshZaragoza = INITIAL_PLAYERS.find(pl => pl.id === current.id || (pl.equipo === 'Real Zaragoza' && pl.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === current.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+            if (freshZaragoza) {
+              if (current.dorsal !== freshZaragoza.dorsal || current.escudoUrl !== freshZaragoza.escudoUrl || current.altura !== freshZaragoza.altura || current.lateralidad !== freshZaragoza.lateralidad || current.posicion !== freshZaragoza.posicion || current.categoria !== freshZaragoza.categoria || current.equipo !== freshZaragoza.equipo) {
+                current = { ...current, ...freshZaragoza };
+                updated = true;
+              }
+            }
+          }
+          if (teamName.toLowerCase().includes('zaragoza') || teamName === 'Real Zaragoza') {
+            if (current.categoria !== 'Primera RFEF') { current.categoria = 'Primera RFEF'; updated = true; }
+            if (current.equipo !== 'Real Zaragoza') { current.equipo = 'Real Zaragoza'; updated = true; }
+            const targetEscudo = 'https://cdn.resfu.com/img_data/equipos/2136.png?size=120x&lossy=1';
             if (current.escudoUrl !== targetEscudo) {
               current.escudoUrl = targetEscudo;
               updated = true;
